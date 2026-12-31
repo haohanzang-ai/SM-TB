@@ -1,8 +1,55 @@
-# Smoking, immune response and tuberculosis-associated RNA biomarkers (SM-TB)
+# Does smoking change how we interpret a blood marker linked to tuberculosis?
 
-Computational research into how smoking and immune-cell composition influence the biological context of blood RNA biomarkers associated with tuberculosis (TB). This is a research-in-progress repository, not a diagnostic tool or a clinically validated report.
+**In 583 healthy donors, the balance of a gene’s activity under two laboratory conditions differed between current smokers and people who had never smoked.** Whether that difference affects tuberculosis (TB) testing in patients remains unknown.
 
-**Checkpoint: 2026-12-31.** The Milieu Intérieur (MI) primary experiment is frozen and executed; an alternate implementation reproduced all seven aggregate models. No independent cohort or clinical validation has yet been executed.
+## Purpose
+
+Some experimental blood tests for TB look at how active certain human genes are. They measure RNA, a molecule cells make when they use a gene. One [published three-gene test](https://doi.org/10.1016/S2213-2600(16)00048-5) includes a gene called **GBP5**. We wanted to understand whether smoking history might help explain why its RNA levels vary across people.
+
+## Hypothesis
+
+We predicted that the difference in GBP5 activity between two bacterial stimuli would depend on smoking status. The study plan allowed for a difference in either direction.
+
+## Experimental design
+
+We reanalyzed [published Milieu Intérieur data](https://doi.org/10.1073/pnas.1714765115) from **159 current smokers and 424 people who had never smoked**.
+
+1. The original researchers divided each donor’s blood into samples. One was exposed to BCG, a weakened bacterium used in the TB vaccine. Another was exposed to *Staphylococcus aureus*, a different bacterium. A third received neither stimulus.
+2. We compared GBP5 RNA after 22 hours in the two stimulated samples from each person. This lets each donor serve as their own comparison.
+3. We compared that within-person difference across smoking groups, accounting for age, body mass index, sex, a marker of past viral infection (CMV), and laboratory batch.
+4. For 491 donors with complete blood counts, we also accounted for seven types of immune cells measured before stimulation.
+
+We specified the main comparison before examining the results. The laboratory exposures took place in blood samples. People chose their own smoking behavior.
+
+## Findings
+
+The **ratio of GBP5 RNA in the BCG sample to RNA in the *S. aureus* sample was about 29% higher** in current smokers after adjustment. The 95% confidence interval ranged from about 18% to 41% higher. This percentage describes the balance between the two samples. It says nothing directly about a person’s chance of developing TB.
+
+**Why the comparison matters.** In unstimulated samples, current smokers had lower GBP5 RNA on average after adjustment. A bigger rise from that lower starting point does not necessarily mean a higher final level. The main comparison avoids that ambiguity by comparing the two stimulated samples directly. If we subtract the same starting value from both readings on the log scale, it cancels out.
+
+| Check | What we learned |
+|---|---|
+| Compare each stimulus with the unstimulated sample | The increase after BCG was larger in current smokers. For *S. aureus*, the data were compatible with either a small decrease or an increase in the group difference. |
+| Compare the same 491 donors before and after adjusting for cell counts | The estimated difference shifted from 0.424 to 0.394 log₂ units. Measured cell counts alone did not explain the result in this model. |
+| Recalculate with separate statistical code | All seven model summaries agreed to numerical precision. Both implementations used the same donors and shared a low-level file reader. |
+
+The main estimate was **+0.365 log₂ units** (95% confidence interval 0.234 to 0.497, p = 7.19 × 10⁻⁸). The 29% figure comes from converting that estimate back to a ratio.
+
+## Limitations
+
+- Smoking was observational. Other differences between groups could contribute to the association.
+- Whole blood mixes many cells. We cannot tell which cells changed their activity. Missing counts excluded 92 donors from the cell-count analysis.
+- BCG and *S. aureus* differ in many ways. This comparison cannot establish a response unique to TB, stronger immunity, or protection from disease.
+- We studied one gene in healthy volunteers from one cohort. We have no evidence here that smoking changes the accuracy of a complete TB test.
+- [Prior work in the same volunteers](https://doi.org/10.1038/s41586-023-06968-8) already linked smoking to immune signaling. It provides biological context but cannot independently confirm this finding.
+
+## Next steps
+
+1. **Repeat the comparison in another group.** Check for linked smoking history and paired RNA measurements under both conditions before examining results. No independent dataset has yet passed these checks.
+2. **Identify the cells involved.** Look for data that separate immune-cell types and measure their activity. This could help distinguish a shift in cell numbers from a change in how individual cells respond.
+3. **Test clinical relevance separately.** Check the [Muwanga patient dataset](https://doi.org/10.25375/uct.25650933.v1) for linked smoking history, TB diagnoses and complete test scores. Finalize the analysis plan before comparing how well the test distinguishes TB from other respiratory illnesses in each smoking group.
+
+## Research records
 
 **Complete research checkpoint:** [SM-TB_Research_Checkpoint_2026-12-31.zip](SM-TB_Research_Checkpoint_2026-12-31.zip). The archive contains the directories and files named below, with a SHA-256 manifest. The paths in the table are internal archive paths until expanded into the repository.
 
@@ -19,8 +66,4 @@ Computational research into how smoking and immune-cell composition influence th
 | Mechanistic evidence (`mechanism/EVIDENCE.md`) | Evidence synthesis, hypotheses only | Distinct possible cellular and inflammatory mechanisms; no direct mechanism established. |
 | Clinical translation (`clinical/PROTOCOL_DRAFT.md`) | Draft / eligibility | Public candidate cohorts identified; no clinical data analyzed. |
 
-## Interpretation
-GBP5 is one component of a TB-associated three-gene signature. The MI experiment tests differential RNA response to two stimuli in healthy human whole blood, not pathogenic TB infection, actual disease or diagnostic accuracy. Smoking is observational. Measured baseline cell-count adjustment does not establish a cellular mechanism. No priority or clinical utility claim.
 
-## Reproducibility / source data
-See data provenance (`studies/mi_smoking/DATA.md`), locked protocol (`studies/mi_smoking/prelock_v03/protocol_v1.md`), frozen lock (`studies/mi_smoking/prelock_v03/owner_lock_v1.json`), separate verification (`verification/README.md`), adversarial review (`reviews/2026-12-31_initial_scrutiny.md`) and current checkpoint (`reviews/2026-12-31_verification_and_translation.md`). Inputs are referenced and hashed rather than redistributed. No individual-level measurements, roster IDs or participant records in this public repository. Historic recovered artifacts are not presented as newly rerun. No licence is asserted for third-party inputs. Research code is not a medical device. Do not modify frozen files; record any successor protocols separately.
