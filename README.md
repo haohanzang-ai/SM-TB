@@ -24,6 +24,21 @@ No adequately sized publicly accessible cohort with verified linked smoking hist
 
 See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v4 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
 
+### Larger-cohort replication (v7, December 31, 2026)
+
+The full E-MTAB-5278 QASMC matrix was recovered (70,511,889 bytes, 224 linked arrays). We analyzed 58 current and 57 never-smokers without COPD after consolidating one duplicate source. The score change was −0.050 native-scale units (95% HC3 CI −0.271 to +0.171), far smaller in point estimate than BioServe. Both expected smoking control genes were recovered. The signature's gene weights partially canceled the observed GBP5 shift; this is a mathematical observation, not proof of cellular mechanism or clinical protection.
+
+| Cohort | Smoking shift in cohort-specific composite SD units (95% bootstrap CI) |
+|---|---|
+| Estonia | +0.417 (−0.308, +1.290) |
+| PREDICT | −0.512 (−1.344, +0.305) |
+| BioServe | −0.737 (−1.355, −0.286) |
+| QASMC | −0.069 (−0.346, +0.232) |
+
+All 48,000 joint bootstrap fits were valid. We recomputed both score effect and never-smoker composite SD on each draw, preserving the original gene weights. Scaling by composite SD does not establish transport across assays or populations; exact synthetic counterexamples show why. No pooled effect or clinical prediction claim is justified. QASMC and BioServe are distinct collections in the same tobacco-industry-sponsored program, not independently sponsored replications. No new TB patient RNA or outcomes were analyzed.
+
+**Next:** independently verify the effect and conditional versus total associations with measured cell counts. Continue searching for a credible same-assay calibration bridge and eligible incident-TB cohorts. See `progression/EXPOSURE_V07_RESULTS.md` in v7 for complete methods, source audit, estimates and decision criteria.
+
 ### Executed smoking exposure experiment (v6, December 31, 2026)
 
 We estimated the complete Sweeney3 score (average of GBP5 and DUSP3 minus KLF2, on each assay’s own log-scale) in three publicly archived adult whole-blood datasets. This is **new human-data evidence**, not a TB patient experiment or a simulation.
@@ -116,7 +131,9 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Research records
 
-**Latest research checkpoint (v6):** [SM-TB_Research_Checkpoint_2026-12-31_v6.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v6.zip). New exposure-only analyses with three cohorts, full aggregate covariances, bootstrap results and explicit transport HOLD.
+**Latest research checkpoint (v7):** [SM-TB_Research_Checkpoint_2026-12-31_v7.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v7.zip). Complete QASMC replication, composite standardization across four cohorts, 48,000 bootstrap fits and calibration counterexamples.
+
+**Previous research checkpoint (v6):** [SM-TB_Research_Checkpoint_2026-12-31_v6.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v6.zip). New exposure-only analyses with three cohorts, full aggregate covariances, bootstrap results and explicit transport HOLD.
 
 **Previous research checkpoint (v5):** [SM-TB_Research_Checkpoint_2026-12-31_v5.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v5.zip). Includes the v5 lead-time feasibility proposal, corrected visit audit, reproducible design checks and all earlier artifacts; no new clinical analysis.
 
@@ -137,5 +154,5 @@ A separate mathematical demonstration showed that changes in the activity of ind
 | Progression-focused clinical redesign (`progression/PROGRESSION_PIVOT_2026-12-31.md`) | DRAFT; definitive analysis NO-GO | Public counts insufficient; exact design calculations executed, no patient outcome analysis. |
 | Prognostic robustness development (`progression/stress_test_geometry.py`) | Design-only check complete | Removing a smoking-aligned expression program may erase disease signal. No real-data correction or subgroup failure demonstrated. |
 | Smoking-specific design update (`progression/SM_TB_EVIDENCE_AND_PROTOCOL_V04_DRAFT.md`) | DRAFT; design checks executed | Complete panel missing from MI; GC6 visit coverage, exposure precision, and serial-offset limitations checked; no new patient estimates. |
-
 | Sweeney3 smoking exposure audit (v6) | Exploratory executed; clinical transport HOLD | Three cohorts, one negative association; no replicated transferable effect. |
+| QASMC replication and composite standardization (v7) | Executed; transport HOLD | New QASMC estimate near zero; no reproducible transferable suppression. |
