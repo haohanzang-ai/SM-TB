@@ -24,6 +24,12 @@ No adequately sized publicly accessible cohort with verified linked smoking hist
 
 See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v4 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
 
+### Lead-time feasibility update (v5 design proposal)
+
+A new metadata-only audit confirmed that GC6 includes ages 8–60 (six missing age records). It contains 335 subject IDs, of which 72 have at least two valid scheduled visit labels; 35 have baseline and month 6, 15 have months 6 and 18, and 34 have baseline and month 18 (overlapping counts, before patient eligibility). The earlier v4 gate treated six missing visit labels as valid values; the total with multiple valid visits remains 72, but duplicate valid subject/visit records are 16 rather than 21. ACS has 355 records aged 12–18, with no explicit subject/visit linkage in the inspected metadata. Neither public metadata release contains smoking fields. These findings rule out a direct smoking-specific three-month lead-time estimate from the inspected records.
+
+The proposed primary computational experiment therefore remains fixed-threshold, paired sensitivity and specificity change under an independently estimated smoking-associated RNA shift in genuine prediagnosis samples. A six-month landmark horizon is proposed, not locked; exact timing of the earliest alert is exploratory and constrained by the sampling schedule. An illustrative 10-percentage-point harm margin is not a WHO clinical recommendation. No new clinical scores or outcomes were analyzed. See `progression/LEAD_TIME_SAP_V05_PROPOSAL.md`, `leadtime_gate_v05.py` and `leadtime_gate_v05.json` in the v5 archive.
+
 ### New evidence and experimental development (v4)
 
 The research now focuses on whether independently measured smoking-linked RNA patterns can imitate or mask the early TB signal, and whether correcting that distortion would preserve real progression prediction. The full evidence audit corrected several overgeneralizations: some TB panels originated in diagnostic studies, smoking can enhance or suppress different immune responses, and prior RISK11 studies already investigated smoking-associated score shifts. No smoking-specific loss of clinical predictive accuracy is established.
@@ -94,7 +100,9 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Research records
 
-**Updated research checkpoint (v4):** [SM-TB_Research_Checkpoint_2026-12-31_v4.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v4.zip). This archive preserves the prior checkpoint and includes the v4 source audit, assay and visit eligibility checks, exposure-cohort precision and serial-offset design simulations. The archive has a SHA-256 manifest. Paths below refer to files within this checkpoint. Only aggregate research results and code are included; no individual patient data are redistributed.
+**Latest research checkpoint (v5):** [SM-TB_Research_Checkpoint_2026-12-31_v5.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v5.zip). Includes the v5 lead-time feasibility proposal, corrected visit audit, reproducible design checks and all earlier artifacts; no new clinical analysis.
+
+**Previous research checkpoint (v4):** [SM-TB_Research_Checkpoint_2026-12-31_v4.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v4.zip). This archive preserves the prior checkpoint and includes the v4 source audit, assay and visit eligibility checks, exposure-cohort precision and serial-offset design simulations. The archive has a SHA-256 manifest. Paths below refer to files within this checkpoint. Only aggregate research results and code are included; no individual patient data are redistributed.
 
 ## Research status
 
