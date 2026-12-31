@@ -24,6 +24,22 @@ No adequately sized publicly accessible cohort with verified linked smoking hist
 
 See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v4 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
 
+### Executed smoking exposure experiment (v6, December 31, 2026)
+
+We estimated the complete Sweeney3 score (average of GBP5 and DUSP3 minus KLF2, on each assay’s own log-scale) in three publicly archived adult whole-blood datasets. This is **new human-data evidence**, not a TB patient experiment or a simulation.
+
+| Dataset | Smoking contrast | Estimated score change (95% CI) |
+|---|---|---|
+| [GSE68549](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE68549) | 16 current / 24 never | +0.178 (−0.195, +0.551) |
+| [GSE20681](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20681) | 46 eligible matched CAD pairs; 16 smoking-discordant | −0.024 (−0.066, +0.019) |
+| [E-MTAB-5279](https://www.ebi.ac.uk/biostudies/ArrayExpress/studies/E-MTAB-5279) | 27 current / 28 never | −0.438 (−0.732, −0.144) |
+
+The third cohort shows an exploratory decrease driven mainly by GBP5, which could hypothetically mask a rising TB risk score. The first two estimates are inconclusive; no reproducible transferable smoking shift is established. The third study was industry-sponsored and its exact custom CDF version could not be independently verified. Age/sex were adjusted or matched; measured leukocyte counts are absent. Native platform units differ. The actual effect on early TB prediction remains unknown.
+
+All three recovered at least one expected smoking-positive control, 4,000 bootstrap fits each were valid, and the direct score regression agreed with the gene-weighted estimate and covariance calculation to numerical precision. A separate five-test synthetic downstream uncertainty routine passed. No TB RNA or outcomes were inspected for these experiments. An additional larger cohort E-MTAB-5278 was held because its matrix download was incomplete; significant-only lists from larger published studies cannot supply missing gene coefficients.
+
+**Next gate:** complete E-MTAB-5278 and seek genuinely independent, assay-compatible adult cohorts with smoking and measured cell counts. Replicate the signed effect before transferring it into prediagnosis TB samples; preserve inconclusive and opposite-direction estimates. Do not claim false negatives, lead-time loss, or a corrected diagnostic test without clinical evidence. Full code, plans, aggregate results and input hashes: `progression/EXPOSURE_AUDIT_V06_RESULTS.md` in v6.
+
 ### Lead-time feasibility update (v5 design proposal)
 
 A new metadata-only audit confirmed that GC6 includes ages 8–60 (six missing age records). It contains 335 subject IDs, of which 72 have at least two valid scheduled visit labels; 35 have baseline and month 6, 15 have months 6 and 18, and 34 have baseline and month 18 (overlapping counts, before patient eligibility). The earlier v4 gate treated six missing visit labels as valid values; the total with multiple valid visits remains 72, but duplicate valid subject/visit records are 16 rather than 21. ACS has 355 records aged 12–18, with no explicit subject/visit linkage in the inspected metadata. Neither public metadata release contains smoking fields. These findings rule out a direct smoking-specific three-month lead-time estimate from the inspected records.
@@ -100,7 +116,9 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Research records
 
-**Latest research checkpoint (v5):** [SM-TB_Research_Checkpoint_2026-12-31_v5.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v5.zip). Includes the v5 lead-time feasibility proposal, corrected visit audit, reproducible design checks and all earlier artifacts; no new clinical analysis.
+**Latest research checkpoint (v6):** [SM-TB_Research_Checkpoint_2026-12-31_v6.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v6.zip). New exposure-only analyses with three cohorts, full aggregate covariances, bootstrap results and explicit transport HOLD.
+
+**Previous research checkpoint (v5):** [SM-TB_Research_Checkpoint_2026-12-31_v5.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v5.zip). Includes the v5 lead-time feasibility proposal, corrected visit audit, reproducible design checks and all earlier artifacts; no new clinical analysis.
 
 **Previous research checkpoint (v4):** [SM-TB_Research_Checkpoint_2026-12-31_v4.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v4.zip). This archive preserves the prior checkpoint and includes the v4 source audit, assay and visit eligibility checks, exposure-cohort precision and serial-offset design simulations. The archive has a SHA-256 manifest. Paths below refer to files within this checkpoint. Only aggregate research results and code are included; no individual patient data are redistributed.
 
@@ -119,3 +137,5 @@ A separate mathematical demonstration showed that changes in the activity of ind
 | Progression-focused clinical redesign (`progression/PROGRESSION_PIVOT_2026-12-31.md`) | DRAFT; definitive analysis NO-GO | Public counts insufficient; exact design calculations executed, no patient outcome analysis. |
 | Prognostic robustness development (`progression/stress_test_geometry.py`) | Design-only check complete | Removing a smoking-aligned expression program may erase disease signal. No real-data correction or subgroup failure demonstrated. |
 | Smoking-specific design update (`progression/SM_TB_EVIDENCE_AND_PROTOCOL_V04_DRAFT.md`) | DRAFT; design checks executed | Complete panel missing from MI; GC6 visit coverage, exposure precision, and serial-offset limitations checked; no new patient estimates. |
+
+| Sweeney3 smoking exposure audit (v6) | Exploratory executed; clinical transport HOLD | Three cohorts, one negative association; no replicated transferable effect. |
