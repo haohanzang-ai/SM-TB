@@ -24,6 +24,10 @@ No adequately sized publicly accessible cohort with verified linked smoking hist
 
 See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v4 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
 
+### Prediagnosis tipping-point experiment (v9, December 31, 2026)
+
+**Gate 1 FAIL; Gate 2 not run.** The local GC6-74 (GSE94438) metadata contain 434 sample records, 334 nonmissing participant IDs, and diagnosis timing in whole months rather than verified exact days. Six baseline-control duplicate groups also need specimen-level resolution. ACS (GSE79362) has 355 samples but no verified subject, visit, or exact diagnosis-day link. Both local records contain zero expression rows; no log-scale or complete-panel quality is verified. No additional smoking analysis, patient RNA scores, thresholds, sensitivity, tipping-point estimates or bootstraps were run. A future cohort-native threshold fragility test would evaluate hypothetical score suppression, not directly attribute effects to smoking. Obtain documented sample linkage, diagnosis dates and expression matrices before rerunning the gate. See `progression/PREDIAGNOSIS_V09_GATE1_RESULTS.md`, `prediagnosis_gate_v09.py` and `prediagnosis_gate_v09.json` in v9.
+
 ### Multi-signature architecture and stress-test development (v8, December 31, 2026)
 
 We expanded the smoking exposure experiment to the published Sweeney3, Gupta-style Suliman4 and RISK6geo scores where all component genes could be measured. Another 48,000 joint bootstrap fits were valid. Suliman4 shows a negative exploratory association in PREDICT (−0.652 SD, 95% CI −1.147 to −0.107); Sweeney3 remains negatively associated in BioServe. Every within-cohort pairwise absolute score-effect difference interval crossed zero. RISK6geo failed its complete-panel gate in three cohorts; we did not substitute genes. Sweeney3's partial cancellation in QASMC was not reproduced elsewhere; neither architecture superiority nor clinical robustness is established.
@@ -63,7 +67,7 @@ All three recovered at least one expected smoking-positive control, 4,000 bootst
 
 ### Lead-time feasibility update (v5 design proposal)
 
-A new metadata-only audit confirmed that GC6 includes ages 8–60 (six missing age records). It contains 335 subject IDs, of which 72 have at least two valid scheduled visit labels; 35 have baseline and month 6, 15 have months 6 and 18, and 34 have baseline and month 18 (overlapping counts, before patient eligibility). The earlier v4 gate treated six missing visit labels as valid values; the total with multiple valid visits remains 72, but duplicate valid subject/visit records are 16 rather than 21. ACS has 355 records aged 12–18, with no explicit subject/visit linkage in the inspected metadata. Neither public metadata release contains smoking fields. These findings rule out a direct smoking-specific three-month lead-time estimate from the inspected records.
+A new metadata-only audit confirmed that GC6 includes ages 8–60 (six missing age records). It contains 334 nonmissing subject IDs (v9 corrected the earlier count that included NA), of which 72 have at least two valid scheduled visit labels; 35 have baseline and month 6, 15 have months 6 and 18, and 34 have baseline and month 18 (overlapping counts, before patient eligibility). The earlier v4 gate treated six missing visit labels as valid values; the total with multiple valid visits remains 72, but duplicate valid subject/visit records are 16 rather than 21. ACS has 355 records aged 12–18, with no explicit subject/visit linkage in the inspected metadata. Neither public metadata release contains smoking fields. These findings rule out a direct smoking-specific three-month lead-time estimate from the inspected records.
 
 The proposed primary computational experiment therefore remains fixed-threshold, paired sensitivity and specificity change under an independently estimated smoking-associated RNA shift in genuine prediagnosis samples. A six-month landmark horizon is proposed, not locked; exact timing of the earliest alert is exploratory and constrained by the sampling schedule. An illustrative 10-percentage-point harm margin is not a WHO clinical recommendation. No new clinical scores or outcomes were analyzed. See `progression/LEAD_TIME_SAP_V05_PROPOSAL.md`, `leadtime_gate_v05.py` and `leadtime_gate_v05.json` in the v5 archive.
 
@@ -137,7 +141,9 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Research records
 
-**Latest research checkpoint (v8):** [SM-TB_Research_Checkpoint_2026-12-31_v8.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v8.zip). Multi-signature exposure benchmarking, NOWAC source audit and exact synthetic tipping-point verification.
+**Latest research checkpoint (v9):** [SM-TB_Research_Checkpoint_2026-12-31_v9.zip](SM-TB_Research_Checkpoint_2026-12-31_v9.zip). Strict two-cohort eligibility audit; failed Gate 1, no patient scores or tipping-point estimates.
+
+**Previous research checkpoint (v8):** [SM-TB_Research_Checkpoint_2026-12-31_v8.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v8.zip). Multi-signature exposure benchmarking, NOWAC source audit and exact synthetic tipping-point verification.
 
 **Previous research checkpoint (v7):** [SM-TB_Research_Checkpoint_2026-12-31_v7.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v7.zip). Complete QASMC replication, composite standardization across four cohorts, 48,000 bootstrap fits and calibration counterexamples.
 
