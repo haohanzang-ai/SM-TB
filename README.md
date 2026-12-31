@@ -24,6 +24,12 @@ No adequately sized publicly accessible cohort with verified linked smoking hist
 
 See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v4 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
 
+### Multi-signature architecture and stress-test development (v8, December 31, 2026)
+
+We expanded the smoking exposure experiment to the published Sweeney3, Gupta-style Suliman4 and RISK6geo scores where all component genes could be measured. Another 48,000 joint bootstrap fits were valid. Suliman4 shows a negative exploratory association in PREDICT (−0.652 SD, 95% CI −1.147 to −0.107); Sweeney3 remains negatively associated in BioServe. Every within-cohort pairwise absolute score-effect difference interval crossed zero. RISK6geo failed its complete-panel gate in three cohorts; we did not substitute genes. Sweeney3's partial cancellation in QASMC was not reproduced elsewhere; neither architecture superiority nor clinical robustness is established.
+
+We implemented the exact hypothetical suppression distance needed to cause a chosen absolute loss of fixed-threshold sensitivity. This passed 1,965 random synthetic boundary checks and fixed tie/zero/attainability tests, but does **not** identify a smoking-associated clinical shift. No prediagnosis RNA or patient outcome data were inspected. NOWAC's binary smoking question relates to exposure over the preceding week and is not verified lifetime never-smoking; no measured white-cell counts found in public metadata. Next: establish independent exposure and target-native threshold/landmark eligibility, then review clinical stress-test protocol. Full record: `progression/ARCHITECTURE_V08_RESULTS.md`.
+
 ### Larger-cohort replication (v7, December 31, 2026)
 
 The full E-MTAB-5278 QASMC matrix was recovered (70,511,889 bytes, 224 linked arrays). We analyzed 58 current and 57 never-smokers without COPD after consolidating one duplicate source. The score change was −0.050 native-scale units (95% HC3 CI −0.271 to +0.171), far smaller in point estimate than BioServe. Both expected smoking control genes were recovered. The signature's gene weights partially canceled the observed GBP5 shift; this is a mathematical observation, not proof of cellular mechanism or clinical protection.
@@ -131,7 +137,9 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Research records
 
-**Latest research checkpoint (v7):** [SM-TB_Research_Checkpoint_2026-12-31_v7.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v7.zip). Complete QASMC replication, composite standardization across four cohorts, 48,000 bootstrap fits and calibration counterexamples.
+**Latest research checkpoint (v8):** [SM-TB_Research_Checkpoint_2026-12-31_v8.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v8.zip). Multi-signature exposure benchmarking, NOWAC source audit and exact synthetic tipping-point verification.
+
+**Previous research checkpoint (v7):** [SM-TB_Research_Checkpoint_2026-12-31_v7.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v7.zip). Complete QASMC replication, composite standardization across four cohorts, 48,000 bootstrap fits and calibration counterexamples.
 
 **Previous research checkpoint (v6):** [SM-TB_Research_Checkpoint_2026-12-31_v6.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v6.zip). New exposure-only analyses with three cohorts, full aggregate covariances, bootstrap results and explicit transport HOLD.
 
@@ -156,3 +164,4 @@ A separate mathematical demonstration showed that changes in the activity of ind
 | Smoking-specific design update (`progression/SM_TB_EVIDENCE_AND_PROTOCOL_V04_DRAFT.md`) | DRAFT; design checks executed | Complete panel missing from MI; GC6 visit coverage, exposure precision, and serial-offset limitations checked; no new patient estimates. |
 | Sweeney3 smoking exposure audit (v6) | Exploratory executed; clinical transport HOLD | Three cohorts, one negative association; no replicated transferable effect. |
 | QASMC replication and composite standardization (v7) | Executed; transport HOLD | New QASMC estimate near zero; no reproducible transferable suppression. |
+| Multi-signature architecture v8 | Exploratory executed; patient-stage HOLD | No confirmed comparative resistance; synthetic tipping point verified. |
