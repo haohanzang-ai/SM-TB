@@ -43,15 +43,24 @@ The main estimate was **+0.365 log₂ units** (95% confidence interval 0.234 to 
 - We studied one gene in healthy volunteers from one cohort. We have no evidence here that smoking changes the accuracy of a complete TB test.
 - [Prior work in the same volunteers](https://doi.org/10.1038/s41586-023-06968-8) already linked smoking to immune signaling. It provides biological context but cannot independently confirm this finding.
 
+## Follow-up investigation (December 31, 2026)
+
+We audited the released [Muwanga clinical dataset](https://doi.org/10.25375/uct.25650933.v1), which contains 541 patients and almost complete test scores. Its public metadata do not contain individual smoking histories. We therefore cannot compare TB test performance between smokers and never-smokers in that release. This is a data eligibility finding, not a clinical result.
+
+We also ran 75,000 **simulated** clinical studies to assess the precision of candidate datasets. Under an illustrative scenario of a 0.10 decrease in diagnostic AUC (a measure of how well the test separates TB from other illnesses), the estimated detection probability was 37% for the published Muwanga group sizes and 10% for a smaller US cohort. These are simulations, not patient findings. Even if smoking labels became available, a moderate difference could be missed.
+
+A separate mathematical demonstration showed that changes in the activity of individual cells or changes in unmeasured immune-cell subtypes could both produce the observed GBP5 contrasts. This means the original results cannot determine the mechanism. Published work independently supports the biological plausibility of both explanations: [Corleis et al. (2023)](https://doi.org/10.1126/scitranslmed.adg3451), [Wang et al. (2026)](https://doi.org/10.1002/advs.202522788) and [Llibre et al. (2022)](https://doi.org/10.3389/fimmu.2022.897193). Prior studies already describe smoking-related GBP5 changes and stimulation-dependent TB signatures; the specific paired comparison is the narrower research question.
+
 ## Next steps
 
-1. **Repeat the comparison in another group.** Check for linked smoking history and paired RNA measurements under both conditions before examining results. No independent dataset has yet passed these checks.
-2. **Identify the cells involved.** Look for data that separate immune-cell types and measure their activity. This could help distinguish a shift in cell numbers from a change in how individual cells respond.
-3. **Test clinical relevance separately.** Check the [Muwanga patient dataset](https://doi.org/10.25375/uct.25650933.v1) for linked smoking history, TB diagnoses and complete test scores. Finalize the analysis plan before comparing how well the test distinguishes TB from other respiratory illnesses in each smoking group.
+1. **Clinical relevance.** Find a public cohort with participant-linked smoking status, TB diagnosis, and RNA scores, plus adequate subgroup sizes. No eligible Muwanga smoking-linked release has been verified.
+2. **Independent replication.** Search for linked smoking history and paired BCG and *S. aureus* RNA measurements in another cohort. No independent dataset has yet passed these checks.
+3. **Identify the cells involved.** Prioritize data measuring both immune-cell subtypes and their gene activity before and after challenge. This could distinguish changes in cell abundance from changes within individual cells.
+4. **Preserve computational verification.** The alternate implementation passed; it is verification of the same data, not a replication in new people.
 
 ## Research records
 
-**Complete research checkpoint:** [SM-TB_Research_Checkpoint_2026-12-31.zip](SM-TB_Research_Checkpoint_2026-12-31.zip). The archive contains the directories and files named below, with a SHA-256 manifest. The paths in the table are internal archive paths until expanded into the repository.
+**Updated research checkpoint:** [SM-TB_Research_Checkpoint_2026-12-31_v2.zip](SM-TB_Research_Checkpoint_2026-12-31_v2.zip). This contains the complete earlier checkpoint plus the new clinical eligibility audit, simulation code and results, independent cohort screen, mechanistic evidence update and synthetic counterexample. The archive has a SHA-256 manifest. Paths below refer to files within the archive. Only aggregate research results and code are included; no individual patient data are redistributed.
 
 ## Research status
 
@@ -62,8 +71,8 @@ The main estimate was **+0.365 log₂ units** (95% confidence interval 0.234 to 
 | E-INT (`studies/e_int/RESULTS.md`) | Completed, mostly negative | No detected primary smoking-by-composition interaction; three signatures equivalent at the prespecified statistical resolution, two inconclusive. |
 | MI-GBP5 (`studies/mi_smoking/RESULTS.md`) | Executed, locked | Current vs never smoking associated with BCG-vs-S. aureus paired GBP5 response: +0.365 log2 (95% CI 0.234–0.497), p=7.19e-8; 583 healthy donors. |
 | Independent computational verification (`verification/README.md`) | PASS | Same-data alternate implementation: seven models, maximum absolute difference 3.39e-15. |
-| External replication (`replication/ELIGIBILITY.md`) | HOLD | No exact eligible independent cohort established. |
-| Mechanistic evidence (`mechanism/EVIDENCE.md`) | Evidence synthesis, hypotheses only | Distinct possible cellular and inflammatory mechanisms; no direct mechanism established. |
-| Clinical translation (`clinical/PROTOCOL_DRAFT.md`) | Draft / eligibility | Public candidate cohorts identified; no clinical data analyzed. |
+| External replication (`replication/SCREENING_UPDATE_2026-12-31.md`) | HOLD | Updated screening; no exact eligible independent cohort established. |
+| Mechanistic evidence (`mechanism/EVIDENCE_UPDATE_2026-12-31.md`) | Evidence synthesis and synthetic demonstration | Distinct possible mechanisms can yield identical aggregate contrasts; no direct mechanism established. |
+| Clinical translation (`clinical/ELIGIBILITY_2026-12-31.md`) | Public release NO-GO; eligibility complete | 541 matched records, no linked smoking history; simulation illustrates limited subgroup precision. No clinical outcome analysis. |
 
 
