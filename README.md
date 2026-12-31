@@ -1,16 +1,42 @@
-# Does smoking change how we interpret a blood marker linked to tuberculosis?
+# SM-TB: Can smoking interfere with early RNA warning of tuberculosis progression?
 
-**In 583 healthy donors, the balance of a gene’s activity under two laboratory conditions differed between current smokers and people who had never smoked.** Whether that difference affects tuberculosis (TB) testing in patients remains unknown.
+**A computational biology project investigating whether smoking changes the reliability of early blood RNA warnings of tuberculosis (TB) progression.** The preliminary healthy-donor experiment is complete; the prospective prediction question remains untested.
 
-## Purpose
+## Main research direction — December 31, 2026
+
+**The goal is to predict progression before active TB, not merely measure smoking-related RNA changes.** After evidence of TB infection, many people remain well; others develop disease. RNA signatures measure the host immune response and could help identify people at increased risk. Smoking may affect both the underlying risk and the warning signal. These are different questions.
+
+### Proposed hypothesis and purpose
+
+Among asymptomatic people with evidence of TB infection, does a history of smoking change how reliably a published RNA test identifies people who will develop TB? If so, can a revised interpretation retain the early disease signal without introducing excessive false positives? A shorter warning window is a separate hypothesis, requiring repeated samples before diagnosis. A positive TB infection test is not proof that viable latent bacteria are present.
+
+### Experimental design and findings so far
+
+- **Clinical failure mode:** compare the fraction of future cases missed at a published test threshold between people with and without a smoking history, with a fixed follow-up period. Also measure how well a negative result reduces already-existing risk, and how many nonprogressors are incorrectly flagged. Higher underlying risk alone can increase the number of missed people without degrading the test.
+- **Mechanistic stress test:** estimate a smoking-associated RNA expression pattern in independent published datasets, then test whether a model is sensitive to hypothetical shifts along that pattern in real, prediagnosis TB datasets. This is a computational robustness experiment, not observed clinical validation of smoking-specific failure. A proposed correction must retain real disease prediction.
+- **Independent validation:** use new donors/cohorts from those used to develop the correction; never optimize and validate a correction on the same small dataset.
+- **Current finding:** [Mulenga 2022](https://doi.org/10.1016/j.ebiom.2022.103886) already examined smoking as a factor influencing RISK11 and its predictive performance. [Mulenga 2026](https://doi.org/10.1093/infdis/jiag100) found an association between smoking history and later TB in the same CORTIS cohort; neither establishes a clinically actionable failure mode. [CORTIS](https://doi.org/10.1016/S1473-3099(20)30914-2) had only 24 strict incident cases in untreated observation arms before our target exclusions. Our exact statistical design screen shows that even an optimistic 12-versus-12 case split would have only about 9% power to identify an illustrative 20-percentage-point sensitivity reduction. These calculations are not patient results.
+- **Biological anchor:** [Branchett et al. 2026](https://doi.org/10.1038/s41590-026-02544-0) reported airway immune programs associated with subsequent TB progression, and described smoking-associated expression. Only 11 contacts progressed; this is not adequate for definitive smoking-specific prediction. The preliminary GBP5 experiment below is supporting context, not a clinical prediction finding.
+
+### Limits and next decision
+
+No adequately sized publicly accessible cohort with verified linked smoking history, RNA, and incident TB has been found. CORTIS file access and donor linkage are not yet verified from individual records; its published counts already rule out definitive subgroup inference at the proposed resolution. The direct prognostic experiment therefore remains **NO-GO for a definitive claim**, and is eligible only for a blinded data-eligibility audit when the source files are obtained. The robustness experiment remains in development; no actual smoking perturbation or revised score has been applied to patient expression data. We will not substitute active TB diagnosis for progression or claim a corrected test without independent evidence.
+
+See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v3 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
+
+---
+
+## Completed preliminary study: GBP5
+
+### Purpose
 
 Some experimental blood tests for TB look at how active certain human genes are. They measure RNA, a molecule cells make when they use a gene. One [published three-gene test](https://doi.org/10.1016/S2213-2600(16)00048-5) includes a gene called **GBP5**. We wanted to understand whether smoking history might help explain why its RNA levels vary across people.
 
-## Hypothesis
+### Hypothesis
 
 We predicted that the difference in GBP5 activity between two bacterial stimuli would depend on smoking status. The study plan allowed for a difference in either direction.
 
-## Experimental design
+### Experimental design
 
 We reanalyzed [published Milieu Intérieur data](https://doi.org/10.1073/pnas.1714765115) from **159 current smokers and 424 people who had never smoked**.
 
@@ -21,7 +47,7 @@ We reanalyzed [published Milieu Intérieur data](https://doi.org/10.1073/pnas.17
 
 We specified the main comparison before examining the results. The laboratory exposures took place in blood samples. People chose their own smoking behavior.
 
-## Findings
+### Findings
 
 The **ratio of GBP5 RNA in the BCG sample to RNA in the *S. aureus* sample was about 29% higher** in current smokers after adjustment. The 95% confidence interval ranged from about 18% to 41% higher. This percentage describes the balance between the two samples. It says nothing directly about a person’s chance of developing TB.
 
@@ -35,7 +61,7 @@ The **ratio of GBP5 RNA in the BCG sample to RNA in the *S. aureus* sample was a
 
 The main estimate was **+0.365 log₂ units** (95% confidence interval 0.234 to 0.497, p = 7.19 × 10⁻⁸). The 29% figure comes from converting that estimate back to a ratio.
 
-## Limitations
+### Limitations
 
 - Smoking was observational. Other differences between groups could contribute to the association.
 - Whole blood mixes many cells. We cannot tell which cells changed their activity. Missing counts excluded 92 donors from the cell-count analysis.
@@ -53,14 +79,14 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Next steps
 
-1. **Clinical relevance.** Find a public cohort with participant-linked smoking status, TB diagnosis, and RNA scores, plus adequate subgroup sizes. No eligible Muwanga smoking-linked release has been verified.
-2. **Independent replication.** Search for linked smoking history and paired BCG and *S. aureus* RNA measurements in another cohort. No independent dataset has yet passed these checks.
-3. **Identify the cells involved.** Prioritize data measuring both immune-cell subtypes and their gene activity before and after challenge. This could distinguish changes in cell abundance from changes within individual cells.
-4. **Preserve computational verification.** The alternate implementation passed; it is verification of the same data, not a replication in new people.
+1. Audit the original CORTIS [ADSL](https://doi.org/10.25375/uct.13573337.v1), [head-to-head score files](https://doi.org/10.25375/uct.14999895.v1), and [serial measurements](https://doi.org/10.25375/uct.14610582.v1) for linkage, follow-up and event eligibility, using no RNA values. Do not interpret an underpowered negative result as absence of failure.
+2. Verify independent exposure-only datasets with interpretable gene expression effect sizes, then develop a locked stress-test protocol using actual prediagnosis progression cohorts. 
+3. Review independently measured airway cell states while retaining the distinction between mechanistic plausibility and blood test prediction.
+4. Continue seeking an independent clinical cohort with adequate subgroup event counts. Keep the preliminary MI replication and its limitations archived.
 
 ## Research records
 
-**Updated research checkpoint:** [SM-TB_Research_Checkpoint_2026-12-31_v2.zip](SM-TB_Research_Checkpoint_2026-12-31_v2.zip). This contains the complete earlier checkpoint plus the new clinical eligibility audit, simulation code and results, independent cohort screen, mechanistic evidence update and synthetic counterexample. The archive has a SHA-256 manifest. Paths below refer to files within the archive. Only aggregate research results and code are included; no individual patient data are redistributed.
+**Updated research checkpoint (v3):** This directory contains the earlier checkpoint plus progression-specific prior art, clinical data eligibility, exact precision calculations, a draft eligibility script with synthetic tests, and an analytic robustness stress test. The archive has a SHA-256 manifest. Paths below refer to files within this checkpoint. Only aggregate research results and code are included; no individual patient data are redistributed.
 
 ## Research status
 
@@ -74,5 +100,5 @@ A separate mathematical demonstration showed that changes in the activity of ind
 | External replication (`replication/SCREENING_UPDATE_2026-12-31.md`) | HOLD | Updated screening; no exact eligible independent cohort established. |
 | Mechanistic evidence (`mechanism/EVIDENCE_UPDATE_2026-12-31.md`) | Evidence synthesis and synthetic demonstration | Distinct possible mechanisms can yield identical aggregate contrasts; no direct mechanism established. |
 | Clinical translation (`clinical/ELIGIBILITY_2026-12-31.md`) | Public release NO-GO; eligibility complete | 541 matched records, no linked smoking history; simulation illustrates limited subgroup precision. No clinical outcome analysis. |
-
-
+| Progression-focused clinical redesign (`progression/PROGRESSION_PIVOT_2026-12-31.md`) | DRAFT; definitive analysis NO-GO | Public counts insufficient; exact design calculations executed, no patient outcome analysis. |
+| Prognostic robustness development (`progression/stress_test_geometry.py`) | Design-only check complete | Removing a smoking-aligned expression program may erase disease signal. No real-data correction or subgroup failure demonstrated. |
