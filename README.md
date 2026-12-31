@@ -22,7 +22,15 @@ Among asymptomatic people with evidence of TB infection, does a history of smoki
 
 No adequately sized publicly accessible cohort with verified linked smoking history, RNA, and incident TB has been found. CORTIS file access and donor linkage are not yet verified from individual records; its published counts already rule out definitive subgroup inference at the proposed resolution. The direct prognostic experiment therefore remains **NO-GO for a definitive claim**, and is eligible only for a blinded data-eligibility audit when the source files are obtained. The robustness experiment remains in development; no actual smoking perturbation or revised score has been applied to patient expression data. We will not substitute active TB diagnosis for progression or claim a corrected test without independent evidence.
 
-See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v3 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
+See `progression/PROGRESSION_PIVOT_2026-12-31.md` inside the v4 archive for the evidence audit, endpoint specification, data links, exact design screen, mathematical counterexamples, and next-stage plan.
+
+### New evidence and experimental development (v4)
+
+The research now focuses on whether independently measured smoking-linked RNA patterns can imitate or mask the early TB signal, and whether correcting that distortion would preserve real progression prediction. The full evidence audit corrected several overgeneralizations: some TB panels originated in diagnostic studies, smoking can enhance or suppress different immune responses, and prior RISK11 studies already investigated smoking-associated score shifts. No smoking-specific loss of clinical predictive accuracy is established.
+
+An outcome-blind assay audit confirmed that the existing healthy-donor experiment contains just one of the three Sweeney3 genes (GBP5), not enough to calculate the whole signature. GC6 has 72 subjects with multiple distinct visit labels but no recorded public smoking field; the usable prediagnosis sample pairs are not yet established. We identified additional exposure-only candidate cohorts with current/never status (GSE68549, GSE20681), but these cannot measure actual TB progression. Their published group sizes imply limited precision.
+
+A new mathematical design experiment compared a single RNA score with a change between two visits. In hypothetical scenarios, a stable smoking-associated offset cancels when using the change score. But if the TB signal was already elevated at the first visit, the change loses predictive information; if the exposure effect itself changes, the interference returns. These are simulations, not clinical findings. The complete source and decision register is in `progression/SM_TB_EVIDENCE_AND_PROTOCOL_V04_DRAFT.md`; real-data execution remains pending a separate reviewed protocol.
 
 ---
 
@@ -86,7 +94,7 @@ A separate mathematical demonstration showed that changes in the activity of ind
 
 ## Research records
 
-**Updated research checkpoint (v3):** This directory contains the earlier checkpoint plus progression-specific prior art, clinical data eligibility, exact precision calculations, a draft eligibility script with synthetic tests, and an analytic robustness stress test. The archive has a SHA-256 manifest. Paths below refer to files within this checkpoint. Only aggregate research results and code are included; no individual patient data are redistributed.
+**Updated research checkpoint (v4):** [SM-TB_Research_Checkpoint_2026-12-31_v4.zip](https://github.com/haohanzang-ai/SM-TB/blob/main/SM-TB_Research_Checkpoint_2026-12-31_v4.zip). This archive preserves the prior checkpoint and includes the v4 source audit, assay and visit eligibility checks, exposure-cohort precision and serial-offset design simulations. The archive has a SHA-256 manifest. Paths below refer to files within this checkpoint. Only aggregate research results and code are included; no individual patient data are redistributed.
 
 ## Research status
 
@@ -102,3 +110,4 @@ A separate mathematical demonstration showed that changes in the activity of ind
 | Clinical translation (`clinical/ELIGIBILITY_2026-12-31.md`) | Public release NO-GO; eligibility complete | 541 matched records, no linked smoking history; simulation illustrates limited subgroup precision. No clinical outcome analysis. |
 | Progression-focused clinical redesign (`progression/PROGRESSION_PIVOT_2026-12-31.md`) | DRAFT; definitive analysis NO-GO | Public counts insufficient; exact design calculations executed, no patient outcome analysis. |
 | Prognostic robustness development (`progression/stress_test_geometry.py`) | Design-only check complete | Removing a smoking-aligned expression program may erase disease signal. No real-data correction or subgroup failure demonstrated. |
+| Smoking-specific design update (`progression/SM_TB_EVIDENCE_AND_PROTOCOL_V04_DRAFT.md`) | DRAFT; design checks executed | Complete panel missing from MI; GC6 visit coverage, exposure precision, and serial-offset limitations checked; no new patient estimates. |
